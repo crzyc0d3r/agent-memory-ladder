@@ -1,11 +1,8 @@
-# agent-memory-ladder
+# Comparing four types of agent memory
 
-LLMs are stateless: the "memory" you feel in a chat app is the client
-re-sending the whole history each call. That trick collapses the moment
-you build a real agent. This repo climbs the memory ladder one rung at
-a time — Python list, markdown file, vector store, knowledge graph —
-and runs the **same query suite** against every rung, so you can watch
-each layer fix the previous failure and expose a new one.
+Run the same queries against four designs for agent memory. A Python
+list, Markdown file, vector store and knowledge graph each offer different
+ways to store information and retrieve it on a later turn.
 
 The punchline is the multi-hop question:
 
@@ -41,15 +38,7 @@ storage.
 
 ## Retrieval in the graph layer
 
-```mermaid
-flowchart LR
-    Q[query] --> V[vector entry:<br/>match query to entity nodes]
-    V --> W[walk edges up to 2 hops<br/>Alice -> Atlas -> PostgreSQL -> Tuesday]
-    W --> C[collect attached facts<br/>including the bridge]
-    Q --> D[direct similarity top-k]
-    D --> C
-    C --> A[agent context]
-```
+![Comparing four types of agent memory workflow from query to agent context](docs/architecture.svg)
 
 ## Run it
 
